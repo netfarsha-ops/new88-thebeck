@@ -1,0 +1,1838 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>88 New Paito Thebeck Mobile</title>
+    <!-- Library SheetJS untuk Export Excel -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <style>
+        :root {
+            --kayu-gelap: #1e1008;
+            --kayu-sedang: #3a2010;
+            --emas-mewah: #d4af37;
+            --emas-terang: #ffd700;
+            --emas-muda: #f9f1d8;
+            --biru-jam: #4b89dc;
+            --merah-teks: #d32f2f;
+            --hitam-teks: #111111;
+            --krem-jawa: #f8f3ea;
+            --tbl-bg: #ffffff;
+            --tbl-border: #1e1008;
+            --kuning-am: #ffea00;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #0f0804;
+            background-image: 
+                radial-gradient(var(--kayu-sedang) 15%, transparent 16%),
+                radial-gradient(var(--kayu-sedang) 15%, transparent 16%),
+                radial-gradient(rgba(212, 175, 55, 0.1) 15%, transparent 20%),
+                radial-gradient(rgba(212, 175, 55, 0.1) 15%, transparent 20%);
+            background-size: 60px 60px;
+            background-position: 0 0, 30px 30px, 15px 15px, 45px 45px;
+            color: #333;
+            margin: 0;
+            padding: 8px;
+            padding-bottom: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .container {
+            background-color: var(--krem-jawa);
+            border: 3px double var(--emas-mewah);
+            outline: 1px solid var(--kayu-gelap);
+            border-radius: 12px;
+            padding: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+            max-width: 100%;
+            width: 100%;
+            box-sizing: border-box;
+            position: relative;
+        }
+        /* HEADER */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(30, 16, 8, 0.92);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 8px;
+            padding: 8px 12px;
+            padding-top: max(8px, env(safe-area-inset-top));
+            margin-bottom: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .header-left-clock {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2px;
+        }
+        .date-badge {
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: var(--emas-muda);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .clock-badge {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--emas-terang);
+            background: rgba(0,0,0,0.5);
+            padding: 3px 8px;
+            border-radius: 4px;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            white-space: nowrap;
+            font-family: monospace;
+        }
+        .brand-title-box {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            justify-content: center;
+            user-select: none;
+        }
+        .brand-title-box h1 {
+            margin: 0;
+            font-size: 1.05rem;
+            color: var(--emas-mewah);
+            font-family: 'Georgia', serif;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-shadow: 1px 1px 2px #000;
+            line-height: 1.1;
+        }
+        .brand-sub {
+            font-size: 0.65rem;
+            color: #ffffff;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        /* LAST RESULT SECTION */
+        .am-public-section {
+            background: linear-gradient(180deg, var(--kayu-gelap) 0%, var(--kayu-sedang) 100%);
+            border: 1px solid var(--emas-mewah);
+            border-radius: 8px;
+            padding: 8px;
+            margin-bottom: 10px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        .am-header-label {
+            color: var(--emas-terang);
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+        .am-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            overflow-x: auto;
+            padding: 2px 0;
+            min-height: 36px;
+        }
+        .am-slot {
+            min-width: 34px;
+            width: 34px;
+            height: 34px;
+            background: #ffffff;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 900;
+            box-shadow: inset 0 0 4px rgba(0,0,0,0.2), 0 2px 4px rgba(0,0,0,0.3);
+            border: 1.5px solid var(--kayu-gelap);
+            flex-shrink: 0;
+        }
+        .am-slot.c-hitam { color: #111111; }
+        .am-slot.c-merah { color: #d32f2f; }
+        /* HARI & PASARAN BORDER GLOWING ANIMATED */
+        .day-pasaran-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .animated-border-box {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            padding: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+        }
+        .animated-border-box::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: conic-gradient(
+                transparent, 
+                #ffea00, 
+                #ff9900, 
+                #ffffff, 
+                #ffea00, 
+                transparent 70%
+            );
+            animation: spinBorder 3s linear infinite;
+        }
+        @keyframes spinBorder {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .mini-card-section {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            background: #ffe600;
+            border-radius: 8px;
+            padding: 8px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+        .mini-card-title {
+            font-size: 0.72rem;
+            font-weight: 900;
+            color: #1e1008;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-shadow: 0px 1px 0px rgba(255, 255, 255, 0.8);
+        }
+        .stats-container {
+            background: #ffffff;
+            border: 1.5px solid var(--emas-mewah);
+            border-radius: 8px;
+            padding: 8px;
+            margin-bottom: 12px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .stat-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4px 2px;
+            border-right: 1px solid #eee;
+        }
+        .stat-card:last-child { border-right: none; }
+        .stat-title {
+            color: #555;
+            font-size: 0.62rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            margin-bottom: 2px;
+        }
+        .stat-val {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #b91c1c;
+        }
+        .info-penembak-wrapper {
+            display: flex;
+            align-items: center;
+            background: linear-gradient(90deg, var(--kayu-gelap) 0%, var(--kayu-sedang) 100%);
+            border: 1px solid var(--emas-mewah);
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        .info-penembak-badge {
+            background: linear-gradient(180deg, var(--emas-terang) 0%, var(--emas-mewah) 100%);
+            color: var(--kayu-gelap);
+            padding: 6px 10px;
+            font-weight: bold;
+            font-size: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            white-space: nowrap;
+            border-right: 1px solid var(--kayu-gelap);
+        }
+        .badge-hint { font-size: 0.55rem; text-transform: uppercase; }
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+            width: 100%;
+            padding: 6px 0;
+        }
+        .marquee-text {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 22s linear infinite;
+            color: var(--emas-muda);
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+        @keyframes marquee {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-100%, 0); }
+        }
+        /* ADMIN PANEL STYLES */
+        .admin-panel {
+            display: none;
+            background: #1a1a1a;
+            color: #fff;
+            padding: 12px;
+            border-radius: 8px;
+            border: 2px solid var(--emas-mewah);
+            margin-bottom: 15px;
+            box-sizing: border-box;
+        }
+        .admin-panel.active { display: block; }
+        .admin-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            border-bottom: 1px solid #444;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+            color: var(--emas-mewah);
+            font-size: 0.9rem;
+        }
+        .admin-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+        .admin-card {
+            background: #282828;
+            padding: 10px;
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            box-sizing: border-box;
+        }
+        .admin-card label { font-size: 0.75rem; color: #ccc; font-weight: bold; }
+        .admin-card input, .admin-card select {
+            padding: 6px;
+            border-radius: 4px;
+            border: 1px solid #555;
+            background: #111;
+            color: #fff;
+            font-size: 0.85rem;
+            box-sizing: border-box;
+        }
+        button {
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            border: none;
+        }
+        button:active { transform: scale(0.97); }
+        .controls {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+        .controls button {
+            flex: 1;
+            min-width: 100px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+        .btn-add { background: linear-gradient(180deg, #1d4ed8 0%, #1e40af 100%); color: #ffffff; }
+        .btn-save { background: linear-gradient(180deg, #15803d 0%, #166534 100%); color: #ffffff; }
+        .btn-spin { background: linear-gradient(180deg, #d97706 0%, #b45309 100%); color: #ffffff; }
+        .table-container-card {
+            position: relative;
+            background: #fff;
+            border-radius: 8px;
+            border: 2px solid var(--tbl-border);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+        .table-toolbar {
+            background: var(--kayu-gelap);
+            color: var(--emas-mewah);
+            padding: 6px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+        .btn-fullscreen {
+            background: linear-gradient(180deg, var(--emas-terang) 0%, var(--emas-mewah) 100%);
+            color: #000;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+        }
+        .table-wrapper {
+            overflow-x: auto;
+            max-width: 100%;
+            -webkit-overflow-scrolling: touch;
+        }
+        table { border-collapse: collapse; background-color: var(--tbl-bg); width: max-content; }
+        th, td {
+            border: 1px solid var(--tbl-border);
+            text-align: center;
+            vertical-align: middle;
+            padding: 0;
+            width: 58px;
+            height: 48px;
+            box-sizing: border-box;
+            position: relative;
+        }
+        th.header-time, td.row-time {
+            background-color: var(--biru-jam);
+            color: #000000;
+            font-weight: bold;
+            font-size: 0.85rem;
+            width: 55px !important;
+            min-width: 55px;
+            position: sticky;
+            left: 0;
+            z-index: 3;
+            border-right: 1px solid var(--tbl-border);
+        }
+        th.header-label, td.row-label {
+            background: linear-gradient(90deg, var(--kayu-gelap) 0%, var(--kayu-sedang) 100%);
+            color: var(--emas-muda);
+            font-weight: bold;
+            font-size: 0.8rem;
+            width: 55px !important;
+            min-width: 55px;
+            position: sticky;
+            left: 55px;
+            z-index: 2;
+            border-right: 2px solid var(--emas-mewah);
+            text-shadow: 1px 1px 1px #000;
+        }
+        th.header-day {
+            background: linear-gradient(180deg, var(--kayu-gelap) 0%, var(--kayu-sedang) 100%);
+            color: var(--emas-mewah);
+            font-size: 0.75rem;
+            font-weight: bold;
+            height: 38px;
+            text-shadow: 1px 1px 2px #000;
+            line-height: 1.2;
+            padding: 2px;
+        }
+        td.row-total-label {
+            background: linear-gradient(90deg, #15803d 0%, #166534 100%);
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 0.75rem;
+            width: 110px !important;
+            min-width: 110px;
+            position: sticky;
+            left: 0;
+            z-index: 4;
+            border-right: 2px solid var(--emas-mewah);
+            text-transform: uppercase;
+        }
+        td.total-cell {
+            background-color: #fef08a;
+            font-family: 'Arial Black', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: #111;
+        }
+        select.num-select {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: transparent;
+            font-family: 'Arial Black', 'Impact', sans-serif;
+            font-size: 1.65rem;
+            font-weight: 900;
+            text-align-last: center;
+            cursor: pointer;
+            outline: none;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+        select.c-black { color: var(--hitam-teks); }
+        select.c-red { color: var(--merah-teks); }
+        select.c-empty { color: transparent; }
+        option.opt-black { color: var(--hitam-teks); background: #fff; font-weight: bold; }
+        option.opt-red { color: var(--merah-teks); background: #fff; font-weight: bold; }
+        
+        /* STYLING POPUP CATATAN PREDIKSI SENDIRI */
+        .manual-pred-table-wrapper {
+            overflow-x: auto;
+            max-height: 60vh;
+        }
+        .manual-pred-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--tbl-bg);
+        }
+        .manual-pred-table th, .manual-pred-table td {
+            border: 1px solid var(--tbl-border);
+            text-align: center;
+            vertical-align: middle;
+            padding: 4px;
+            height: 48px;
+            box-sizing: border-box;
+        }
+        .manual-pred-table th {
+            background: linear-gradient(180deg, var(--kayu-gelap) 0%, var(--kayu-sedang) 100%);
+            color: var(--emas-mewah);
+            font-size: 0.75rem;
+            font-weight: bold;
+            height: 38px;
+        }
+        .manual-pred-label {
+            background: linear-gradient(90deg, var(--kayu-gelap) 0%, var(--kayu-sedang) 100%);
+            color: var(--emas-muda);
+            font-weight: bold;
+            font-size: 0.8rem;
+            width: 80px;
+        }
+
+        .fullscreen-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: #0f0804;
+            z-index: 999999;
+            flex-direction: column;
+            box-sizing: border-box;
+        }
+        .fullscreen-overlay.active { display: flex; }
+        .fullscreen-header {
+            background: var(--kayu-gelap);
+            padding: 8px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--emas-mewah);
+        }
+        .fullscreen-header span {
+            color: var(--emas-terang);
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        .fullscreen-body {
+            flex: 1;
+            overflow: auto;
+            padding: 10px;
+            display: flex;
+            justify-content: flex-start;
+            align-items: flex-start;
+        }
+        .fullscreen-overlay th, .fullscreen-overlay td {
+            width: 58px;
+            height: 58px;
+        }
+        .fullscreen-overlay select.num-select { font-size: 2rem; }
+        .time-warning-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(220, 38, 38, 0.95);
+            z-index: 1000000;
+            color: #fff;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+            animation: pulseBg 1s infinite alternate;
+        }
+        @keyframes pulseBg {
+            0% { background: rgba(185, 28, 28, 0.95); }
+            100% { background: rgba(239, 68, 68, 0.98); }
+        }
+        .time-warning-overlay.active { display: flex; }
+        .warning-title { font-size: 1.8rem; font-weight: 900; margin-bottom: 10px; text-transform: uppercase; }
+        .warning-subtitle { font-size: 1.1rem; font-weight: bold; }
+        .color-picker-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0,0,0,0.6);
+            z-index: 99999;
+            justify-content: center;
+            align-items: center;
+        }
+        .color-picker-overlay.active { display: flex; }
+        .color-picker-card {
+            background: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid var(--kayu-gelap);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            text-align: center;
+            max-width: 280px;
+            width: 100%;
+        }
+        .color-picker-title { font-weight: bold; font-size: 0.9rem; margin-bottom: 10px; color: var(--kayu-gelap); }
+        .color-options-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .color-btn {
+            width: 100%;
+            height: 35px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            cursor: pointer;
+        }
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(4px);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-content {
+            background: #ffffff;
+            border: 3px solid var(--kayu-gelap);
+            border-radius: 10px;
+            max-width: 450px;
+            width: 100%;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.7);
+            overflow: hidden;
+        }
+        .modal-header {
+            background: var(--kayu-gelap);
+            color: var(--emas-mewah);
+            padding: 10px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        .modal-body { padding: 12px; background: #fdfbf7; }
+        .weton-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-weight: bold;
+            text-align: center;
+            border: 2px solid #000;
+        }
+        .weton-table th, .weton-table td { border: 1px solid #000; padding: 6px 2px; font-size: 0.85rem; }
+        .weton-title-row { background-color: #8ea9db; color: #000; }
+        .weton-header-row { background-color: #fce4d6; color: #000; }
+        .weton-col-hari { background-color: #fff2cc; color: #000; }
+        .weton-col-pasaran { background-color: #d9e1f2; color: #000; }
+        .spin-popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: radial-gradient(circle, rgba(30,16,8,0.95) 0%, rgba(10,5,2,0.98) 100%);
+            z-index: 100000;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(8px);
+        }
+        .spin-popup-overlay.active { display: flex; }
+        .spin-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+        .floating-num {
+            position: absolute;
+            font-size: 2.2rem;
+            font-weight: 900;
+            user-select: none;
+            border-radius: 50%;
+            width: 50px; height: 50px;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(255,255,255,0.9);
+            box-shadow: 0 0 15px rgba(212,175,55,0.6);
+        }
+        .floating-num.black { color: #111; border: 2px solid #111; }
+        .floating-num.red { color: #d32f2f; border: 2px solid #d32f2f; }
+        .spin-center-card {
+            position: relative;
+            z-index: 10;
+            background: linear-gradient(135deg, var(--kayu-gelap) 0%, var(--kayu-sedang) 100%);
+            border: 3px solid var(--emas-mewah);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            max-width: 90%;
+            width: 320px;
+        }
+        .spin-title { color: var(--emas-terang); font-size: 1.2rem; margin-bottom: 8px; }
+        .spin-timer-text { color: #fff; font-size: 0.95rem; margin-bottom: 15px; }
+        .result-box { display: flex; justify-content: center; gap: 10px; margin: 15px 0; min-height: 60px; }
+        .result-ball {
+            width: 55px; height: 55px;
+            border-radius: 50%; background: #ffffff;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem; font-weight: bold;
+            box-shadow: inset -3px -3px 6px rgba(0,0,0,0.3), 0 5px 10px rgba(0,0,0,0.5);
+        }
+        .result-ball.black { color: #111; border: 3px solid #111; }
+        .result-ball.red { color: #d32f2f; border: 3px solid #d32f2f; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header class="app-header">
+        <div class="header-left-clock">
+            <div class="date-badge"id="liveDate">Senin, 01 Jan 2026</div>
+            <div class="clock-badge"id="liveClock">00:00:00 WIB</div>
+        </div>
+        <div class="brand-title-box" id="secretAdminTrigger" style="cursor:pointer;" title="Klik 5x untuk Panel Admin">
+            <h1>88 New Paito</h1>
+            <span class="brand-sub">THEBECK</span>
+        </div>
+    </header>
+    <!-- HARI & PASARAN SECTON -->
+    <div class="day-pasaran-grid">
+        <div class="animated-border-box">
+            <div class="mini-card-section">
+                <div class="mini-card-title"id="dayTitle">📅 HARI</div>
+                <div class="am-row"id="dayTop3Row"></div>
+            </div>
+        </div>
+        <div class="animated-border-box">
+            <div class="mini-card-section">
+                <div class="mini-card-title"id="pasaranTitle">🌾 PASARAN</div>
+                <div class="am-row"id="pasaranTop3Row"></div>
+            </div>
+        </div>
+    </div>
+    <!-- LATEST RESULT SECTION -->
+    <div class="am-public-section">
+        <div class="am-header-label">🔥 KELUARAN TERAKHIR (LATEST RESULT)</div>
+        <div class="am-row"id="lastResultDisplayRow"></div>
+    </div>
+    <div class="stats-container">
+        <div class="stat-card">
+            <span class="stat-title">🔥 Sering Keluar</span>
+            <span class="stat-val"id="statHot">-</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-title">❄️ Jarang Keluar</span>
+            <span class="stat-val"id="statCold">-</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-title">🎨 Rasio Warna</span>
+            <span class="stat-val"id="statColorRatio"style="color:#1d4ed8;">-</span>
+        </div>
+    </div>
+    <div class="info-penembak-wrapper">
+        <div class="info-penembak-badge"onclick="openWetonModal()">
+            <span>📜 PRIMBON</span>
+            <span class="badge-hint">Jawa 🔍</span>
+        </div>
+        <div class="marquee-container">
+            <div class="marquee-text"id="runningTextDisplay">Utamakan ketelitian saat maito, jika dirasa sudah pas dengan filing-nya, Langsung saja tembak angka lewat WA.</div>
+        </div>
+    </div>
+    <!-- PANEL ADMIN LENGKAP DENGAN BACKUP & RESTORE -->
+    <div class="admin-panel"id="adminPanel">
+        <div class="admin-title">
+            <span>⚙️ KONTROL ADMIN (PANEL PENGELOLAAN)</span>
+            <button style="padding:2px 8px; background:#444; color:#fff;"onclick="toggleAdminPanel(false)">✖</button>
+        </div>
+        <div class="admin-grid">
+            <div class="admin-card">
+                <label>💾 Backup Data (Unduh Data Paito):</label>
+                <div style="display:flex; gap:6px;">
+                    <button style="flex:1; background:#0284c7; color:#fff;"onclick="exportDataJSON()">Download Backup (.JSON)</button>
+                    <button style="flex:1; background:#16a34a; color:#fff;"onclick="exportDataExcel()">Download Excel (.XLSX)</button>
+                </div>
+            </div>
+            <div class="admin-card">
+                <label>📥 Restore Data (Unggah Backup JSON):</label>
+                <input type="file"id="importJsonInput"accept=".json"style="padding:4px; font-size:0.75rem;"/>
+                <button style="background:#ea580c; color:#fff;"onclick="importDataJSON()">Unggah & Restore Data</button>
+            </div>
+            <div class="admin-card">
+                <label>Warna Background Tabel:</label>
+                <input type="color"id="tblBgColorInput"value="#ffffff"style="height:35px; padding:0; width:100%;"/>
+                <label>Warna Border Tabel:</label>
+                <input type="color"id="tblBorderColorInput"value="#1e1008"style="height:35px; padding:0; width:100%;"/>
+                <button style="background:#2563eb; color:#fff;"onclick="updateTableColors()">Simpan Warna Tabel</button>
+            </div>
+            <div class="admin-card">
+                <label>Update Running Text:</label>
+                <input type="text"id="runningTextInput"placeholder="Ketik pesan..."/>
+                <button style="background:#15803d; color:#fff;"onclick="updateRunningText()">Simpan Running Text</button>
+            </div>
+            <div class="admin-card">
+                <label>Hapus Kotak Awal:</label>
+                <div style="display:flex; gap:6px;">
+                    <input type="number"id="deleteCountInput"value="1"min="1"style="width:60px; text-align:center;"/>
+                    <button style="flex:1; background:#b91c1c; color:#fff;"onclick="deleteFirstColumns()">Hapus Kolom</button>
+                </div>
+            </div>
+            <div class="admin-card">
+                <label>Reset Total Data:</label>
+                <button style="background:#450a0a; color:#fff;"onclick="resetData()">Reset Data Awal</button>
+            </div>
+        </div>
+    </div>
+    <!-- UTAMA CONTROLS (DILENGKAPI TOMBOL PANEL ADMIN) -->
+    <div class="controls">
+        <button class="btn-add"onclick="addEmptyColumn()">➕ Tambah Kotak</button>
+        <button class="btn-save"onclick="saveData()">💾 Simpan Data</button>
+        <button class="btn-spin"onclick="openSpinModal()">🎲 Putar Angka</button>
+        
+    </div>
+    <div class="table-container-card">
+        <div class="table-toolbar">
+            <span>📋 TABEL PAITO ANGKA</span>
+            <button class="btn-fullscreen"onclick="openPrediksiModal()">
+                <span>📝</span>Prediksi Saya
+            </button>
+        </div>
+        <div class="table-wrapper"id="mainTableWrapper">
+            <table id="dataTable">
+                <thead>
+                    <tr id="headerRow">
+                        <th class="header-time">JAM</th>
+                        <th class="header-label">HARI</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+                <tfoot>
+                    <tr id="totalRow"></tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<!-- MODAL POPUP CATATAN PREDIKSI SAYA -->
+<div class="modal-overlay" id="prediksiModal" onclick="closePrediksiModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()" style="max-width: 520px;">
+        <div class="modal-header">
+            <span>📝 CATATAN PREDIKSI SENDIRI (KE-1 s/d KE-7)</span>
+            <button style="padding:2px 6px; background:#d32f2f; color:#fff;" onclick="closePrediksiModal()">✖</button>
+        </div>
+        <div class="modal-body">
+            <div class="manual-pred-table-wrapper">
+                <table class="manual-pred-table">
+                    <thead>
+                        <tr>
+                            <th>Baris Prediksi</th>
+                            <th>Kotak 1</th>
+                            <th>Kotak 2</th>
+                            <th>Kotak 3</th>
+                        </tr>
+                    </thead>
+                    <tbody id="manualPredTableBody">
+                        <!-- Di-generate otomatis lewat JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="fullscreen-overlay"id="fullscreenOverlay">
+    <div class="fullscreen-header">
+        <span>📱 PAITO MODE FULLSCREEN (LANDSCAPE VIEW)</span>
+        <button class="btn-fullscreen"style="background:#d32f2f; color:#fff;"onclick="closeFullscreenTable()">
+            ✖ Keluar Fullscreen
+        </button>
+    </div>
+    <div class="fullscreen-body"id="fullscreenTableBodyHolder"></div>
+</div>
+<div class="time-warning-overlay"id="timeWarningOverlay">
+    <div class="warning-title">⚠️ PERINGATAN WAKTU MEPET! ⚠️</div>
+    <div class="warning-subtitle"id="warningTimeText">20 MENIT LAGI MEMASUKI JADWAL RESULT!</div>
+</div>
+<div class="color-picker-overlay"id="colorPickerOverlay"onclick="closeColorPicker()">
+    <div class="color-picker-card"onclick="event.stopPropagation()">
+        <div class="color-picker-title">🎨 Pilih Warna Background Rumus</div>
+        <div class="color-options-grid">
+            <button class="color-btn"style="background:#fff7ed; border:2px solid #f97316;"onclick="applyCellBg('#fff7ed')"></button>
+            <button class="color-btn"style="background:#fef08a; border:2px solid #eab308;"onclick="applyCellBg('#fef08a')"></button>
+            <button class="color-btn"style="background:#bbf7d0; border:2px solid #22c55e;"onclick="applyCellBg('#bbf7d0')"></button>
+            <button class="color-btn"style="background:#bfdbfe; border:2px solid #3b82f6;"onclick="applyCellBg('#bfdbfe')"></button>
+            <button class="color-btn"style="background:#fbcfe8; border:2px solid #ec4899;"onclick="applyCellBg('#fbcfe8')"></button>
+            <button class="color-btn"style="background:#e9d5ff; border:2px solid #a855f7;"onclick="applyCellBg('#e9d5ff')"></button>
+            <button class="color-btn"style="background:#e2e8f0; border:2px solid #64748b;"onclick="applyCellBg('#e2e8f0')"></button>
+            <button class="color-btn"style="background:#ffffff; border:2px solid #000000;"onclick="applyCellBg('')">Reset</button>
+        </div>
+        <button style="background:#d32f2f; color:#fff; width:100%;"onclick="closeColorPicker()">Batal</button>
+    </div>
+</div>
+<div class="modal-overlay"id="wetonModal"onclick="closeWetonModal(event)">
+    <div class="modal-content"onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <span>📜 PRIMBON JAWA</span>
+            <button style="padding:2px 6px; background:#d32f2f; color:#fff;"onclick="closeWetonModal()">✖</button>
+        </div>
+        <div class="modal-body">
+            <table class="weton-table">
+                <thead>
+                    <tr class="weton-title-row"><th colspan="4">TABEL WETON PRIMBON JAWA</th></tr>
+                    <tr class="weton-header-row"><th>HARI</th><th>NEPTU</th><th>PASARAN</th><th>NEPTU</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td class="weton-col-hari">MINGGU</td><td class="weton-col-hari">5</td><td class="weton-col-pasaran">LEGI</td><td class="weton-col-pasaran">5</td></tr>
+                    <tr><td class="weton-col-hari">SENIN</td><td class="weton-col-hari">4</td><td class="weton-col-pasaran">PAHING</td><td class="weton-col-pasaran">9</td></tr>
+                    <tr><td class="weton-col-hari">SELASA</td><td class="weton-col-hari">3</td><td class="weton-col-pasaran">PON</td><td class="weton-col-pasaran">7</td></tr>
+                    <tr><td class="weton-col-hari">RABU</td><td class="weton-col-hari">7</td><td class="weton-col-pasaran">WAGE</td><td class="weton-col-pasaran">4</td></tr>
+                    <tr><td class="weton-col-hari">KAMIS</td><td class="weton-col-hari">8</td><td class="weton-col-pasaran">KLIWON</td><td class="weton-col-pasaran">8</td></tr>
+                    <tr><td class="weton-col-hari">JUMAT</td><td class="weton-col-hari">6</td><td colspan="2"style="background:#fff;"></td></tr>
+                    <tr><td class="weton-col-hari">SABTU</td><td class="weton-col-hari">9</td><td colspan="2"style="background:#fff;"></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<div class="spin-popup-overlay"id="spinModal">
+    <div class="spin-container"id="spinContainer"></div>
+    <div class="spin-center-card">
+        <div class="spin-title">🎲 PREDIKSI ANGKA KELUAR</div>
+        <div class="spin-timer-text"id="spinTimerText">Memutar angka... (5)</div>
+        <div class="result-box"id="resultBox"></div>
+        <button class="spin-btn-close"id="spinCloseBtn"onclick="closeSpinModal()"style="display:none;">Tutup</button>
+    </div>
+</div>
+<script>
+    const DAYS_LETTER = ['M', 'S', 'S', 'R', 'K', 'J', 'S'];
+    const DAY_FULL_NAMES = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    const PASARAN_LIST = ['Legi', 'Pahing', 'Pon', 'Wage', 'Kliwon'];
+    const TIMES_LIST = ["11.00", "13.00", "15.00", "17.00", "19.00", "21.00", "23.00"];
+    const TARGET_HOURS = [11, 13, 15, 17, 19, 21, 23];
+    const INITIAL_DATA = [[{"v":4,"c":"b","bg":""},{"v":3,"c":"b","bg":""},{"v":6,"c":"r","bg":""},{"v":3,"c":"b","bg":""},{"v":5,"c":"r","bg":""},{"v":6,"c":"b","bg":""},{"v":5,"c":"b","bg":""},{"v":4,"c":"r","bg":""},{"v":3,"c":"r","bg":""},{"v":6,"c":"r","bg":""},{"v":4,"c":"r","bg":""},{"v":3,"c":"r","bg":""},{"v":3,"c":"b","bg":""},{"v":3,"c":"b","bg":""},{"v":5,"c":"r","bg":""},{"v":1,"c":"r","bg":""},{"v":6,"c":"r","bg":""},{"v":2,"c":"b","bg":""},{"v":6,"c":"b","bg":""},{"v":3,"c":"r","bg":""},{"v":2,"c":"b","bg":""},{"v":1,"c":"b","bg":""},{"v":2,"c":"b","bg":""},{"v":6,"c":"b","bg":""},{"v":3,"c":"b","bg":""},{"v":3,"c":"b","bg":""},{"v":6,"c":"b","bg":""},{"v":5,"c":"r","bg":""},{"v":5,"c":"b","bg":""},{"v":5,"c":"r","bg":""},{"v":2,"c":"b","bg":""},{"v":4,"c":"r","bg":""},{"v":3,"c":"b","bg":""},{"v":4,"c":"b","bg":""},{"v":6,"c":"b","bg":""},{"v":5,"c":"b","bg":""},{"v":3,"c":"r","bg":""},{"v":6,"c":"b","bg":""},{"v":3,"c":"b","bg":""},{"v":2,"c":"b","bg":""},{"v":5,"c":"r","bg":""},{"v":5,"c":"r","bg":""},{"v":4,"c":"r","bg":""},{"v":3,"c":"b","bg":""},{"v":2,"c":"r","bg":""},{"v":3,"c":"r","bg":""},{"v":2,"c":"r","bg":""},{"v":1,"c":"r","bg":""},{"v":2,"c":"b","bg":""},{"v":1,"c":"b","bg":""},{"v":3,"c":"b","bg":""},{"v":1,"c":"b","bg":""},{"v":1,"c":"b","bg":""},{"v":"","c":"b","bg":""},{"v":"","c":"b","bg":""},{"v":"","c":"b","bg":""},{"v":"","c":"b","bg":""}],[{"v":6,"c":"r","bg":""},{"v":3,"c":"r","bg":""},{"v":3,"c":"b","bg":""},{"v":4,"c":"r","bg":""},{"v":4,"c":"b","bg":""},{"v":4,"c":"b","bg":""},{"v":6,"c":"b","bg":""},{"v":5,"c":"b","bg":""},{"v":6,"c":"b","bg":""},{"v":3,"c":"r","bg":""},{"v":1,"c":"r","bg":""},{"v":6,"c":"b","bg":""},{"v":2,"c":"b","bg":""},{"v":5,"c":"r","bg":""},{"v":1,"c":"r","bg":""},{"v":1,"c":"r","bg":""},{"v":1,"c":"r","bg":""},{"v":1,"c":"b","bg":""},{"v":1,"c":"b","bg":""},{"v":2,"c":"r","bg":""},{"v":2,"c":"b","bg":""},{"v":3,"c":"b","bg":""},{"v":1,"c":"b","bg":""},{"v":6,"c":"r","bg":""},{"v":3,"c":"b","bg":""},{"v":1,"c":"r","bg":""},{"v":6,"c":"b","bg":""},{"v":6,"c":"r","bg":""},{"v":1,"c":"b","bg":""},{"v":5,"c":"r","bg":""},{"v":5,"c":"r","bg":""},{"v":4,"c":"b","bg":""},{"v":2,"c":"b","bg":""},{"v":5,"c":"r","bg":""},{"v":6,"c":"b","bg":""},{"v":5,"c":"b","bg":""},{"v":2,"c":"r","bg":""},{"v":4,"c":"r","bg":""},{"v":2,"c":"b","bg":""},{"v":6,"c":"r","bg":""},{"v":3,"c":"r","bg":""},{"v":3,"c":"b","bg":""},{"v":2,"c":"r","bg":""},{"v":2,"c":"b","bg":""},{"v":6,"c":"r","bg":""},{"v":2,"c":"r","bg":""},{"v":6,"c":"b","bg":""},{"v":5,"c":"b","bg":""},{"v":5,"c":"b","bg":""},{"v":5,"c":"b","bg":""},{"v":3,"c":"r","bg":""},{"v":1,"c":"r","bg":""},{"v":4,"c":"b","bg":""},{"v":"","c":"b","bg":""},{"v":"","c":"b","bg":""},{"v":"","c":"b","bg":""},{"v":"","c":"b","bg":""}],[{"v":4,"c":"r","bg":""},{"v":3,"c":"r","bg":""},{"v":3,"c":"b","bg":""},{"v":4,"c":"b","bg":""},{"v":3,"c":"b","bg":""},{"v":6,"c":"b","bg":""},{"v":2,"c":"r","bg":""},{"v":4,"c":"r","bg":""},{"v":5,"c":"r","bg":""},{"v":4,"c":"b","bg":""},{"v":2,"c":"r","bg":""},{"v":6,"c":"r","bg":""},{"v":2,"c":"b","bg":""},{"v":3,"c":"r","bg":""},{"v":1,"c":"r","bg":""},{"v":1,"c":"r","bg":""},{"v":1,"c":"r","bg":""},{"v":2,"c":"r","bg":""},{"v":6,"c":"b","bg":""},{"v":5,"c":"b","bg":""},{"v":1,"c":"b","bg":""},{"v":5,"c":"r","bg":""},{"v":3,"c":"r","bg":""},{"v":6,"c":"b","bg":""},{"v":4,"c":"b","bg":""},{"v":5,"c":"r","bg":""},{"v":5,"c":"r","bg":""},{"v":3,"c":"b","bg":""},{"v":4,"c":"r","bg":""},{"v":5,"c":"r","bg":""},{"v":1,"c":"r","bg":""},{"v":3,"c":"b","bg":""},{"v":1,"c":"r","bg":""},{"v":4,"c":"r","bg":""},{"v":2,"c":"r","bg":""},{"v":4,"c":"r","bg":""},{"v":2,"c":"b","bg":""},{"v":1,"c":"b","bg":""},{"v":4,"c":"b","bg":""},{"v":3,"c":"r","bg":""},{"v":6,"c":"r","bg":""},{"v":1,"c":"r","bg":""},{"v":1,"c":"r","bg":""},{"v":4,"c":"b","bg":""},{"v":1,"c":"b","bg":""},{"v":6,"c":"r","bg":""},{"v":6,"c":"r","bg":""},{"v":1,"c":"r","bg":""},{"v":4,"c":"b","bg":""},{"v":4,"c":"b","bg":""},{"v":6,"c":"r","bg":""},{"v":3,"c":"r","bg":""},{"v":3,"c":"b","bg":""},{"v":"","c":"b","bg":""},{"v":"","c":"b","bg":""},{"v":"","c":"b","bg":""},{"v":"","c":"b","bg":""}],[{"v":3,"c":"r","bg":""},{"v":1,"c":"b","bg":""},{"v":4,"c":"r","bg":""},{"v":2,"c":"b","bg":""},{"v":2,"c":"r","bg":""},{"v":2,"c":"r","bg":""},{"v":2,"c":"b","bg":""},{"v":6,"c":"r","bg":""},{"v":1,"c":"r","bg":""},{"v":4,"c":"r","bg":""},{"v":2,"c":"r","bg":""},{"v":3,"c":"r","bg":""},{"v":6,"c":"r","bg":""},{"v":1,"c":"b","bg":""},{"v":6,"c":"b","bg":""},{"v":4,"c":"b","bg":""},{"v":5,"c":"b","bg":""},{"v":5,"c":"b","bg":""},{"v":3,"c":"r","bg":""},{"v":6,"c":"r","bg":""},{"v":5,"c":"r","bg":""},{"v":6,"c":"r","bg":""},{"v":6,"c":"r","bg":""},{"v":4,"c":"b","bg":""},{"v":1,"c":"b","bg":""},{"v":3,"c":"b","bg":""},{"v":4,"c":"b","bg":""},{"v":1,"c":"b","bg":""},{"v":4,"c":"b","bg":""},{"v":3,"c":"r","bg":""},{"v":3,"c":"b","bg":""},{"v":1,"c":"r","bg":""},{"v":6,"c":"r","bg":""},{"v":4,"c":"b","bg":""},{"v":6,"c":"b","bg":""},{"v":3,"c":"r","bg":""},{"v":6,"c":"r","bg":""},{"v":3,"c":"r","bg":""},{"v":2,"c":"b","bg":""},{"v":4,"c":"r","bg":""},{"v":4,"c":"r","bg":""},{"v":5,"c":"b","bg":""},{"v":3,"c":"b","bg":""},{"v":1,"c":"r","bg":""},{"v":2,"c":"r","bg":""},{"v":3,"c":"r","bg":""},{"v":6,"c":"r","bg":""},{"v":2,"c":"r","bg":""},{"v":2,"c":"r","bg":""},{"v":5,"c":"b","bg":""},{"v":4,"c":"b","bg":""},{"v":1,"c":"r","bg":""},{"v":"","c":"b","bg":""},{"v":"","c":"b","bg":""},{"v":"","c":"b","bg":""},{"v":"","c":"b","bg":""},{"v":"","c":"b","bg":""}],[{"v":1,"c":"r","bg":""},{"v":1,"c":"b","bg":""},{"v":6,"c":"b","bg":""},{"v":4,"c":"b","bg":""},{"v":6,"c":"b","bg":""},{"v":6,"c":"b","bg":""},{"v":4,"c":"r","bg":""},{"v":6,"c":"r","bg":""},{"v":4,"c":"b","bg":""},{"v":4,"c":"b","bg":""},{"v":3,"c":"r","bg":""},{"v":1,"c":"r","bg":""},{"v":1,"c":"r","bg":""},{"v":4,"c":"r","bg":""},{"v":1,"c":"r","bg":""},{"v":3,"c":"r","bg":""},{"v":3,"c":"r","bg":""},{"v":6,"c":"r","bg":""},{"v":3,"c":"b","bg":""},{"v":6,"c":"r","bg":""},{"v":4,"c":"r","bg":""},{"v":5,"c":"b","bg":""},{"v":4,"c":"b","bg":""},{"v":4,"c":"b","bg":""},{"v":6,"c":"r","bg":""},{"v":5,"c":"b","bg":""},{"v":5,"c":"r","bg":""},{"v":1,"c":"b","bg":""},{"v":6,"c":"b","bg":""},{"v":5,"c":"b","bg":""},{"v":5,"c":"b","bg":""},{"v":2,"c":"b","bg":""},{"v":1,"c":"b","bg":""},{"v":2,"c":"r","bg":""},{"v":6,"c":"r","bg":""},{"v":3,"c":"r","bg":""},{"v":5,"c":"r","bg":""},{"v":3,"c":"b","bg":""},{"v":3,"c":"r","bg":""},{"v":5,"c":"b","bg":""},{"v":6,"c":"b","bg":""},{"v":5,"c":"b","bg":""},{"v":5,"c":"b","bg":""},{"v":4,"c":"r","bg":""},{"v":1,"c":"r","bg":""},{"v":3,"c":"r","bg":""},{"v":2,"c":"b","bg":""},{"v":5,"c":"r","bg":""},{"v":4,"c":"b","bg":""},{"v":5,"c":"b","bg":""},{"v":4,"c":"r","bg":""},{"v":5,"c":"r","bg":""},{"v":"","c":"b","bg":""},{"v":"","c":"b","bg":""},{"v":"","c":"b","bg":""},{"v":"","c":"b","bg":""},{"v":"","c":"b","bg":""}],[{"v":3,"c":"b","bg":""},{"v":1,"c":"b","bg":""},{"v":3,"c":"b","bg":""},{"v":6,"c":"b","bg":""},{"v":3,"c":"r","bg":""},{"v":1,"c":"b","bg":""},{"v":3,"c":"r","bg":""},{"v":5,"c":"r","bg":""},{"v":1,"c":"b","bg":""},{"v":4,"c":"r","bg":""},{"v":3,"c":"b","bg":""},{"v":2,"c":"b","bg":""},{"v":4,"c":"b","bg":""},{"v":1,"c":"b","bg":""},{"v":1,"c":"b","bg":""},{"v":1,"c":"r","bg":""},{"v":5,"c":"b","bg":""},{"v":5,"c":"r","bg":""},{"v":1,"c":"b","bg":""},{"v":4,"c":"r","bg":""},{"v":6,"c":"b","bg":""},{"v":1,"c":"r","bg":""},{"v":5,"c":"b","bg":""},{"v":4,"c":"b","bg":""},{"v":2,"c":"b","bg":""},{"v":2,"c":"r","bg":""},{"v":4,"c":"b","bg":""},{"v":6,"c":"r","bg":""},{"v":3,"c":"b","bg":""},{"v":2,"c":"b","bg":""},{"v":2,"c":"r","bg":""},{"v":3,"c":"r","bg":""},{"v":1,"c":"r","bg":""},{"v":3,"c":"r","bg":""},{"v":6,"c":"b","bg":""},{"v":5,"c":"b","bg":""},{"v":1,"c":"b","bg":""},{"v":4,"c":"r","bg":""},{"v":5,"c":"b","bg":""},{"v":5,"c":"b","bg":""},{"v":3,"c":"b","bg":""},{"v":3,"c":"b","bg":""},{"v":3,"c":"r","bg":""},{"v":3,"c":"r","bg":""},{"v":6,"c":"b","bg":""},{"v":4,"c":"b","bg":""},{"v":5,"c":"r","bg":""},{"v":4,"c":"b","bg":""},{"v":6,"c":"r","bg":""},{"v":6,"c":"b","bg":""},{"v":2,"c":"b","bg":""},{"v":2,"c":"b","bg":""},{"v":"","c":"b","bg":""},{"v":"","c":"b","bg":""},{"v":"","c":"b","bg":""},{"v":"","c":"b","bg":""},{"v":"","c":"b","bg":""}],[{"v":6,"c":"b","bg":""},{"v":1,"c":"b","bg":""},{"v":2,"c":"b","bg":""},{"v":2,"c":"r","bg":""},{"v":6,"c":"r","bg":""},{"v":4,"c":"b","bg":""},{"v":4,"c":"r","bg":""},{"v":6,"c":"b","bg":""},{"v":3,"c":"r","bg":""},{"v":4,"c":"r","bg":""},{"v":5,"c":"b","bg":""},{"v":6,"c":"r","bg":""},{"v":1,"c":"r","bg":""},{"v":4,"c":"b","bg":""},{"v":6,"c":"r","bg":""},{"v":5,"c":"b","bg":""},{"v":1,"c":"b","bg":""},{"v":4,"c":"b","bg":""},{"v":4,"c":"r","bg":""},{"v":6,"c":"r","bg":""},{"v":3,"c":"r","bg":""},{"v":6,"c":"b","bg":""},{"v":2,"c":"b","bg":""},{"v":4,"c":"r","bg":""},{"v":4,"c":"b","bg":""},{"v":3,"c":"b","bg":""},{"v":5,"c":"b","bg":""},{"v":5,"c":"b","bg":""},{"v":6,"c":"b","bg":""},{"v":3,"c":"b","bg":""},{"v":1,"c":"r","bg":""},{"v":5,"c":"r","bg":""},{"v":5,"c":"b","bg":""},{"v":6,"c":"r","bg":""},{"v":2,"c":"r","bg":""},{"v":6,"c":"r","bg":""},{"v":2,"c":"r","bg":""},{"v":3,"c":"b","bg":""},{"v":3,"c":"r","bg":""},{"v":4,"c":"r","bg":""},{"v":6,"c":"r","bg":""},{"v":4,"c":"b","bg":""},{"v":4,"c":"b","bg":""},{"v":1,"c":"r","bg":""},{"v":4,"c":"b","bg":""},{"v":1,"c":"r","bg":""},{"v":3,"c":"b","bg":""},{"v":4,"c":"r","bg":""},{"v":6,"c":"r","bg":""},{"v":2,"c":"r","bg":""},{"v":4,"c":"b","bg":""},{"v":5,"c":"r","bg":""},{"v":"","c":"b","bg":""},{"v":"","c":"b","bg":""},{"v":"","c":"b","bg":""},{"v":"","c":"b","bg":""},{"v":"","c":"b","bg":""}]];
+    const INITIAL_MANUAL_PRED = [[{"v":"","c":"r"},{"v":"","c":"b"},{"v":"","c":"b"}],[{"v":"","c":"b"},{"v":"","c":"b"},{"v":"","c":"r"}],[{"v":"","c":"b"},{"v":"","c":"r"},{"v":"","c":"b"}],[{"v":"","c":"r"},{"v":"","c":"b"},{"v":"","c":"b"}],[{"v":"","c":"b"},{"v":"","c":"r"},{"v":"","c":"r"}],[{"v":3,"c":"b"},{"v":4,"c":"r"},{"v":5,"c":"b"}],[{"v":1,"c":"b"},{"v":3,"c":"b"},{"v":4,"c":"r"}]];
+    const BACKUP_META = { runningText: "", tblColors: "" };
+    let currentColumnsCount = 57;
+    let startColumnOffset = 27;
+    let gridData = [];
+    let manualPredData = [];
+    let isAdminMode = false;
+    let selectedCell = null;
+    let warningTriggeredHours = {};
+
+    function getJavanesePasaran(dateObj) {
+        const baseDate = new Date(1900, 0, 1);
+        const diffDays = Math.floor((dateObj - baseDate) / (1000 * 60 * 60 * 24));
+        const pasaranIdx = ((diffDays % 5) + 1 + 5) % 5;
+        return PASARAN_LIST[pasaranIdx];
+    }
+    function calculateAutoAMByDayAndPasaran() {
+        const now = new Date();
+        const currentDayIdx = now.getDay(); 
+        const currentPasaran = getJavanesePasaran(now);
+        const dayFreqMap = {};
+        const pasaranFreqMap = {};
+        for(let v = 1; v <= 6; v++) {
+            dayFreqMap[v] = { total: 0, b: 0, r: 0 };
+            pasaranFreqMap[v] = { total: 0, b: 0, r: 0 };
+        }
+        for (let c = 0; c <currentColumnsCount; c++) {
+            const headerInfo = getDayAndPasaranInfo(c);
+            for (let r = 0; r <7; r++) {
+                const cell = gridData[r][c];
+                if (cell &&cell.v) {
+                    const num = parseInt(cell.v);
+                    const color = cell.c;
+                    if (headerInfo.dayIdx === currentDayIdx) {
+                        dayFreqMap[num].total++;
+                        if (color === 'r') dayFreqMap[num].r++;
+                        else dayFreqMap[num].b++;
+                    }
+                    if (headerInfo.pasaran === currentPasaran) {
+                        pasaranFreqMap[num].total++;
+                        if (color === 'r') pasaranFreqMap[num].r++;
+                        else pasaranFreqMap[num].b++;
+                    }
+                }
+            }
+        }
+        const sortedDayNums = Object.keys(dayFreqMap).sort((a,b) =>dayFreqMap[b].total - dayFreqMap[a].total);
+        const top3Day = [];
+        for(let i = 0; i <3; i++) {
+            const num = parseInt(sortedDayNums[i]);
+            let color = 'b';
+            if (dayFreqMap[num].r >dayFreqMap[num].b) {
+                color = 'r';
+            } else if (dayFreqMap[num].r === dayFreqMap[num].b) {
+                color = Math.random() <0.5 ? 'r' : 'b';
+            }
+            top3Day.push({ v: num, c: color });
+        }
+        const sortedPasaranNums = Object.keys(pasaranFreqMap).sort((a,b) =>pasaranFreqMap[b].total - pasaranFreqMap[a].total);
+        const top3Pasaran = [];
+        for(let i = 0; i <3; i++) {
+            const num = parseInt(sortedPasaranNums[i]);
+            let color = 'b';
+            if (pasaranFreqMap[num].r >pasaranFreqMap[num].b) {
+                color = 'r';
+            } else if (pasaranFreqMap[num].r === pasaranFreqMap[num].b) {
+                color = Math.random() <0.5 ? 'r' : 'b';
+            }
+            top3Pasaran.push({ v: num, c: color });
+        }
+        renderTop3DayAndPasaran(DAY_FULL_NAMES[currentDayIdx], currentPasaran, top3Day, top3Pasaran);
+    }
+    function renderTop3DayAndPasaran(dayName, pasaranName, top3Day, top3Pasaran) {
+        document.getElementById('dayTitle').textContent = `📅 HARI (${dayName})`;
+        document.getElementById('pasaranTitle').textContent = `🌾 PASARAN (${pasaranName})`;
+        const dayContainer = document.getElementById('dayTop3Row');
+        dayContainer.innerHTML = '';
+        top3Day.forEach(item =>{
+            const slot = document.createElement('div');
+            slot.className = `am-slot ${item.c === 'r' ? 'c-merah' : 'c-hitam'}`;
+            slot.textContent = item.v;
+            dayContainer.appendChild(slot);
+        });
+        const pasaranContainer = document.getElementById('pasaranTop3Row');
+        pasaranContainer.innerHTML = '';
+        top3Pasaran.forEach(item =>{
+            const slot = document.createElement('div');
+            slot.className = `am-slot ${item.c === 'r' ? 'c-merah' : 'c-hitam'}`;
+            slot.textContent = item.v;
+            pasaranContainer.appendChild(slot);
+        });
+    }
+    function checkDailyAutomation() {
+        calculateAutoAMByDayAndPasaran();
+    }
+    function updateClockAndDate() {
+        const now = new Date();
+        const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+        const dayName = days[now.getDay()];
+        const pasaranName = getJavanesePasaran(now);
+        const dateNum = String(now.getDate()).padStart(2, '0');
+        const monthName = months[now.getMonth()];
+        const year = now.getFullYear();
+        document.getElementById('liveDate').textContent = `${dayName} ${pasaranName}, ${dateNum} ${monthName} ${year}`;
+        const hrs = String(now.getHours()).padStart(2, '0');
+        const mins = String(now.getMinutes()).padStart(2, '0');
+        const secs = String(now.getSeconds()).padStart(2, '0');
+        document.getElementById('liveClock').textContent = `${hrs}:${mins}:${secs} WIB`;
+        checkTimeWarning(now.getHours(), now.getMinutes(), now.getSeconds());
+    }
+    function checkTimeWarning(currentHour, currentMin, currentSec) {
+        TARGET_HOURS.forEach(targetH =>{
+            let warnHour = targetH - 1;
+            let warnMin = 40;
+            if (currentHour === warnHour &&currentMin === warnMin &&currentSec === 0) {
+                const key = `${warnHour}:${warnMin}`;
+                if (!warningTriggeredHours[key]) {
+                    warningTriggeredHours[key] = true;
+                    show5SecWarningOverlay(targetH);
+                }
+            }
+        });
+    }
+    function show5SecWarningOverlay(targetHour) {
+        const overlay = document.getElementById('timeWarningOverlay');
+        const txt = document.getElementById('warningTimeText');
+        txt.textContent = `20 MENIT LAGI MEMASUKI JADWAL RESULT JAM ${String(targetHour).padStart(2,'0')}.00 WIB!`;
+        overlay.classList.add('active');
+        setTimeout(() =>{
+            overlay.classList.remove('active');
+        }, 5000);
+    }
+    setInterval(updateClockAndDate, 1000);
+    updateClockAndDate();
+    function updateStatsAndLastResult() {
+        const counts = {1:0, 2:0, 3:0, 4:0, 5:0, 6:0};
+        let countRed = 0, countBlack = 0;
+        let lastFilledCol = -1;
+        for (let c = currentColumnsCount - 1; c >= 0; c--) {
+            let colHasVal = false;
+            for (let r = 0; r <7; r++) {
+                if (gridData[r][c] &&gridData[r][c].v) { colHasVal = true; break; }
+            }
+            if (colHasVal) { lastFilledCol = c; break; }
+        }
+        const lastRow = document.getElementById('lastResultDisplayRow');
+        lastRow.innerHTML = '';
+        if (lastFilledCol !== -1) {
+            for (let r = 0; r <7; r++) {
+                const item = gridData[r][lastFilledCol];
+                if (item &&item.v) {
+                    const slot = document.createElement('div');
+                    slot.className = `am-slot ${item.c === 'r' ? 'c-merah' : 'c-hitam'}`;
+                    slot.textContent = item.v;
+                    lastRow.appendChild(slot);
+                }
+            }
+        } else {
+            lastRow.innerHTML = `<span style="color:#aaa; font-size:0.75rem;">Belum ada data paito</span>`;
+        }
+        for (let r = 0; r <7; r++) {
+            for (let c = 0; c <currentColumnsCount; c++) {
+                const cell = gridData[r][c];
+                if (cell &&cell.v) {
+                    counts[cell.v] = (counts[cell.v] || 0) + 1;
+                    if (cell.c === 'r') countRed++;
+                    else if (cell.c === 'b') countBlack++;
+                }
+            }
+        }
+        let maxVal = -1, minVal = Infinity;
+        let hotNum = '-', coldNum = '-';
+        for (let num = 1; num <= 6; num++) {
+            if (counts[num] >maxVal) { maxVal = counts[num]; hotNum = num; }
+            if (counts[num] <minVal) { minVal = counts[num]; coldNum = num; }
+        }
+        document.getElementById('statHot').textContent = `Angka ${hotNum} (${maxVal}x)`;
+        document.getElementById('statCold').textContent = `Angka ${coldNum} (${minVal}x)`;
+        document.getElementById('statColorRatio').textContent = `🔴 ${countRed} : 🖤 ${countBlack}`;
+    }
+    function checkAutoGenerateColumns() {
+        if (currentColumnsCount === 0) return;
+        let lastColIndex = currentColumnsCount - 1;
+        let isLastColFullyFilled = true;
+        for (let r = 0; r <7; r++) {
+            if (!gridData[r][lastColIndex] || !gridData[r][lastColIndex].v) {
+                isLastColFullyFilled = false;
+                break;
+            }
+        }
+        if (isLastColFullyFilled) {
+            for (let i = 0; i <7; i++) {
+                currentColumnsCount++;
+                for (let r = 0; r <7; r++) {
+                    gridData[r].push({ v: '', c: 'b', bg: '' });
+                }
+            }
+            renderTable();
+            saveDataSilent();
+        }
+    }
+    function updateTableColors() {
+        const bg = document.getElementById('tblBgColorInput').value;
+        const border = document.getElementById('tblBorderColorInput').value;
+        document.documentElement.style.setProperty('--tbl-bg', bg);
+        document.documentElement.style.setProperty('--tbl-border', border);
+        localStorage.setItem('88new_tbl_colors', JSON.stringify({ bg, border }));
+        alert("Warna Tabel berhasil disimpan!");
+    }
+    function getDayAndPasaranInfo(colIndex) {
+        const globalIdx = startColumnOffset + colIndex;
+        let dayIdx = (globalIdx % 7 + 7) % 7;
+        let pasaranIdx = (globalIdx % 5 + 5) % 5;
+        return {
+            dayLetter: DAYS_LETTER[dayIdx],
+            dayIdx: dayIdx,
+            pasaran: PASARAN_LIST[pasaranIdx]
+        };
+    }
+    function initDefaultData() {
+        gridData = [];
+        currentColumnsCount = INITIAL_DATA[0] ? INITIAL_DATA[0].length : 57;
+        startColumnOffset = 27;
+        for (let r = 0; r < 7; r++) {
+            gridData[r] = [];
+            for (let c = 0; c < currentColumnsCount; c++) {
+                const src = (INITIAL_DATA[r] && INITIAL_DATA[r][c]) || { v: '', c: 'b', bg: '' };
+                gridData[r][c] = { v: src.v, c: src.c || 'b', bg: src.bg || '' };
+            }
+        }
+        manualPredData = [];
+        for (let r = 0; r < 7; r++) {
+            manualPredData[r] = [];
+            for (let c = 0; c < 3; c++) {
+                const src = (INITIAL_MANUAL_PRED[r] && INITIAL_MANUAL_PRED[r][c]) || { v: '', c: 'b' };
+                manualPredData[r][c] = { v: src.v, c: src.c || 'b' };
+            }
+        }
+    }
+    function renderTable() {
+        const headerRow = document.getElementById('headerRow');
+        const tableBody = document.getElementById('tableBody');
+        const totalRow = document.getElementById('totalRow');
+        headerRow.innerHTML = `
+            <th class="header-time">JAM</th>
+            <th class="header-label">HARI</th>
+        `;
+        for (let c = 0; c <currentColumnsCount; c++) {
+            const th = document.createElement('th');
+            th.className = 'header-day';
+            const info = getDayAndPasaranInfo(c);
+            th.innerHTML = `${info.dayLetter}<br><span style="font-size:0.65rem; color:#ffd700;">${info.pasaran}</span>`;
+            headerRow.appendChild(th);
+        }
+        tableBody.innerHTML = '';
+        for (let r = 0; r <7; r++) {
+            const tr = document.createElement('tr');
+            const tdTime = document.createElement('td');
+            tdTime.className = 'row-time';
+            tdTime.textContent = TIMES_LIST[r];
+            tr.appendChild(tdTime);
+            const tdLabel = document.createElement('td');
+            tdLabel.className = 'row-label';
+            tdLabel.textContent = `KE-${r + 1}`;
+            tr.appendChild(tdLabel);
+            for (let c = 0; c <currentColumnsCount; c++) {
+                const td = document.createElement('td');
+                const cellData = gridData[r][c] || { v: '', c: 'b', bg: '' };
+                if (cellData.bg) td.style.backgroundColor = cellData.bg;
+                td.addEventListener('click', function(e) {
+                    if (isAdminMode) {
+                        e.stopPropagation();
+                        selectedCell = { r, c, td };
+                        document.getElementById('colorPickerOverlay').classList.add('active');
+                    }
+                });
+                const select = createSelectElement(r, c);
+                td.appendChild(select);
+                tr.appendChild(td);
+            }
+            tableBody.appendChild(tr);
+        }
+        totalRow.innerHTML = `<td colspan="2"class="row-total-label">JUMLAH</td>`;
+        for (let c = 0; c <currentColumnsCount; c++) {
+            const tdTotal = document.createElement('td');
+            tdTotal.className = 'total-cell';
+            tdTotal.id = `total_col_${c}`;
+            let sum = 0;
+            let isAllFilled = true;
+            for (let r = 0; r <7; r++) {
+                const cell = gridData[r][c];
+                if (cell &&cell.v !== '' &&cell.v !== null &&cell.v !== undefined) {
+                    sum += parseInt(cell.v);
+                } else {
+                    isAllFilled = false;
+                }
+            }
+            if (isAllFilled) {
+                tdTotal.textContent = sum;
+            } else {
+                tdTotal.textContent = '';
+            }
+            totalRow.appendChild(tdTotal);
+        }
+        renderManualPredictionTable();
+        updateStatsAndLastResult();
+    }
+
+    // RENDER TABEL POPUP CATATAN PREDIKSI MANUAL (URUTAN WARNA HITAM DI ATAS, MERAH DI BAWAH)
+    function renderManualPredictionTable() {
+        const tbody = document.getElementById('manualPredTableBody');
+        tbody.innerHTML = '';
+        for (let r = 0; r < 7; r++) {
+            const tr = document.createElement('tr');
+            
+            const tdLabel = document.createElement('td');
+            tdLabel.className = 'manual-pred-label';
+            tdLabel.textContent = `Ke-${r + 1}`;
+            tr.appendChild(tdLabel);
+
+            for (let c = 0; c < 3; c++) {
+                const td = document.createElement('td');
+                const select = document.createElement('select');
+                select.className = 'num-select';
+                
+                const cellData = manualPredData[r][c] || { v: '', c: 'b' };
+                
+                const optEmpty = document.createElement('option');
+                optEmpty.value = "";
+                optEmpty.textContent = "";
+                select.appendChild(optEmpty);
+
+                // Angka 1 sampai 6 Warna Hitam Terlebih Dahulu (Berada di Atas)
+                for (let i = 1; i <= 6; i++) {
+                    const optB = document.createElement('option');
+                    optB.value = `${i}-b`;
+                    optB.textContent = i;
+                    optB.className = 'opt-black';
+                    select.appendChild(optB);
+                }
+
+                // Angka 1 sampai 6 Warna Merah Menyusul Di Bawahnya
+                for (let i = 1; i <= 6; i++) {
+                    const optR = document.createElement('option');
+                    optR.value = `${i}-r`;
+                    optR.textContent = i;
+                    optR.className = 'opt-red';
+                    select.appendChild(optR);
+                }
+
+                if (cellData.v !== '' && cellData.v !== null && cellData.v !== undefined) {
+                    select.value = `${cellData.v}-${cellData.c}`;
+                } else {
+                    select.value = "";
+                }
+                updateSelectColor(select, cellData.v ? cellData.c : 'e');
+
+                select.addEventListener('change', function() {
+                    if (this.value === "") {
+                        manualPredData[r][c].v = '';
+                        updateSelectColor(this, 'e');
+                    } else {
+                        const [val, color] = this.value.split('-');
+                        manualPredData[r][c].v = parseInt(val);
+                        manualPredData[r][c].c = color;
+                        updateSelectColor(this, color);
+                    }
+                    saveDataSilent();
+                });
+
+                td.appendChild(select);
+                tr.appendChild(td);
+            }
+            tbody.appendChild(tr);
+        }
+    }
+
+    function createSelectElement(row, col) {
+        const select = document.createElement('select');
+        select.className = 'num-select';
+        const cellData = gridData[row][col] || { v: '', c: 'b', bg: '' };
+        const optEmpty = document.createElement('option');
+        optEmpty.value = "";
+        optEmpty.textContent = "";
+        select.appendChild(optEmpty);
+        for (let i = 1; i <= 6; i++) {
+            const optB = document.createElement('option');
+            optB.value = `${i}-b`;
+            optB.textContent = i;
+            optB.className = 'opt-black';
+            select.appendChild(optB);
+            const optR = document.createElement('option');
+            optR.value = `${i}-r`;
+            optR.textContent = i;
+            optR.className = 'opt-red';
+            select.appendChild(optR);
+        }
+        if (cellData.v) {
+            select.value = `${cellData.v}-${cellData.c}`;
+        } else {
+            select.value = "";
+        }
+        updateSelectColor(select, cellData.v ? cellData.c : 'e');
+        select.addEventListener('change', function() {
+            if (this.value === "") {
+                gridData[row][col].v = '';
+                updateSelectColor(this, 'e');
+            } else {
+                const [val, color] = this.value.split('-');
+                gridData[row][col].v = parseInt(val);
+                gridData[row][col].c = color;
+                updateSelectColor(this, color);
+            }
+            saveDataSilent();
+            renderTable();
+            calculateAutoAMByDayAndPasaran();
+            checkAutoGenerateColumns();
+        });
+        return select;
+    }
+    function applyCellBg(color) {
+        if (selectedCell) {
+            const { r, c, td } = selectedCell;
+            gridData[r][c].bg = color;
+            td.style.backgroundColor = color;
+            saveDataSilent();
+            closeColorPicker();
+        }
+    }
+    function closeColorPicker() {
+        document.getElementById('colorPickerOverlay').classList.remove('active');
+        selectedCell = null;
+    }
+    function updateSelectColor(selectElement, colorCode) {
+        selectElement.classList.remove('c-black', 'c-red', 'c-empty');
+        if (colorCode === 'b') selectElement.classList.add('c-black');
+        else if (colorCode === 'r') selectElement.classList.add('c-red');
+        else selectElement.classList.add('c-empty');
+    }
+    function addEmptyColumn() {
+        currentColumnsCount++;
+        for (let r = 0; r <7; r++) {
+            gridData[r].push({ v: '', c: 'b', bg: '' });
+        }
+        renderTable();
+        calculateAutoAMByDayAndPasaran();
+        saveDataSilent();
+    }
+    function deleteFirstColumns() {
+        const countInput = document.getElementById('deleteCountInput');
+        let count = parseInt(countInput.value);
+        if (isNaN(count) || count <= 0) return alert('Masukkan jumlah kotak minimal 1.');
+        if (count >= currentColumnsCount) return alert('Tidak bisa menghapus semua kolom.');
+        if (confirm(`Hapus ${count} kotak paling awal?`)) {
+            for (let r = 0; r <7; r++) {
+                gridData[r].splice(0, count);
+            }
+            currentColumnsCount -= count;
+            startColumnOffset += count;
+            renderTable();
+            calculateAutoAMByDayAndPasaran();
+            saveDataSilent();
+        }
+    }
+    function saveDataSilent() {
+        const payload = {
+            cols: currentColumnsCount,
+            offset: startColumnOffset,
+            data: gridData,
+            manualPred: manualPredData
+        };
+        localStorage.setItem('88new_paito_data', JSON.stringify(payload));
+    }
+    async function saveData() {
+        saveDataSilent();
+        if (CLOUD_CONFIG.enabled && CLOUD_CONFIG.databaseURL) {
+            const ok = await pushToCloud();
+            if (ok) {
+                alert('Data Paito & Catatan Prediksi berhasil disimpan ke PUBLIK (Cloud)!');
+                return;
+            }
+        }
+        const netlifyOk = await pushToNetlify();
+        if (netlifyOk) {
+            alert('Data Paito & Catatan Prediksi berhasil disimpan ke PUBLIK!');
+            return;
+        }
+        alert('Data Paito & Catatan Prediksi berhasil disimpan di perangkat ini (lokal).');
+    }
+    function exportDataJSON() {
+        const payload = {
+            cols: currentColumnsCount,
+            offset: startColumnOffset,
+            data: gridData,
+            manualPred: manualPredData,
+            runningText: localStorage.getItem('88new_running_text') || '',
+            tblColors: localStorage.getItem('88new_tbl_colors') || ''
+        };
+        const dataStr = "data:text/json;charset=utf-8,"+ encodeURIComponent(JSON.stringify(payload, null, 2));
+        const downloadAnchor = document.createElement('a');
+        downloadAnchor.setAttribute("href", dataStr);
+        downloadAnchor.setAttribute("download", `paito_backup_${new Date().toISOString().slice(0,10)}.json`);
+        document.body.appendChild(downloadAnchor);
+        downloadAnchor.click();
+        downloadAnchor.remove();
+    }
+    function exportDataExcel() {
+        if (typeof XLSX === 'undefined') {
+            return alert('Library Excel belum siap. Pastikan terkoneksi ke internet.');
+        }
+        const exportArray = [];
+        const headerRow = ["JAM", "HARI"];
+        for (let c = 0; c <currentColumnsCount; c++) {
+            const info = getDayAndPasaranInfo(c);
+            headerRow.push(`${info.dayLetter} (${info.pasaran})`);
+        }
+        exportArray.push(headerRow);
+        for (let r = 0; r <7; r++) {
+            const rowArr = [TIMES_LIST[r], `KE-${r + 1}`];
+            for (let c = 0; c <currentColumnsCount; c++) {
+                const cell = gridData[r][c];
+                rowArr.push(cell &&cell.v ? `${cell.v}${cell.c === 'r' ? ' (Merah)' : ' (Hitam)'}` : '');
+            }
+            exportArray.push(rowArr);
+        }
+        const wb = XLSX.utils.book_new();
+        const ws = XLSX.utils.aoa_to_sheet(exportArray);
+        XLSX.utils.book_append_sheet(wb, ws, "Paito Data");
+        XLSX.writeFile(wb, `paito_export_${new Date().toISOString().slice(0,10)}.xlsx`);
+    }
+    function importDataJSON() {
+        const fileInput = document.getElementById('importJsonInput');
+        const file = fileInput.files[0];
+        if (!file) {
+            return alert('Silakan pilih file backup (.JSON) terlebih dahulu.');
+        }
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const parsed = JSON.parse(e.target.result);
+                if (parsed.cols &&parsed.data) {
+                    currentColumnsCount = parsed.cols;
+                    startColumnOffset = parsed.offset !== undefined ? parsed.offset : 0;
+                    gridData = parsed.data;
+                    if (parsed.manualPred) {
+                        manualPredData = parsed.manualPred;
+                    }
+                    if (parsed.runningText) {
+                        localStorage.setItem('88new_running_text', parsed.runningText);
+                        document.getElementById('runningTextDisplay').textContent = parsed.runningText;
+                        document.getElementById('runningTextInput').value = parsed.runningText;
+                    }
+                    if (parsed.tblColors) {
+                        localStorage.setItem('88new_tbl_colors', parsed.tblColors);
+                        const parsedC = JSON.parse(parsed.tblColors);
+                        document.documentElement.style.setProperty('--tbl-bg', parsedC.bg);
+                        document.documentElement.style.setProperty('--tbl-border', parsedC.border);
+                    }
+                    saveDataSilent();
+                    renderTable();
+                    calculateAutoAMByDayAndPasaran();
+                    alert('Data Paito berhasil di-restore!');
+                    fileInput.value = '';
+                } else {
+                    alert('Format file JSON tidak valid!');
+                }
+            } catch (err) {
+                alert('Gagal membaca file JSON: ' + err.message);
+            }
+        };
+        reader.readAsText(file);
+    }
+    function resetData() {
+        if (confirm("Reset total semua data ke kondisi awal?")) {
+            localStorage.removeItem('88new_paito_data');
+            initDefaultData();
+            renderTable();
+            calculateAutoAMByDayAndPasaran();
+            alert('Tabel berhasil direset!');
+        }
+    }
+
+    // === CLOUD SYNC (FIREBASE REALTIME DATABASE - PUBLIK BACA, ADMIN TULIS) ===
+    const CLOUD_CONFIG = {
+        enabled: false, // Ubah ke true setelah mengisi databaseURL Firebase
+        databaseURL: "", // Contoh: "https://paito-88-default-rtdb.asia-southeast1.firebasedatabase.app"
+        path: "paito/88new_thebeck",
+        adminPin: "" // Opsional: isi PIN (misal "8888") untuk mengunci simpan/edit ke cloud
+    };
+
+    function getCloudUrl() {
+        if (!CLOUD_CONFIG.enabled || !CLOUD_CONFIG.databaseURL) return null;
+        const base = CLOUD_CONFIG.databaseURL.replace(/\/+$/, '');
+        const cleanPath = CLOUD_CONFIG.path.replace(/^\/+/, '');
+        return `${base}/${cleanPath}.json`;
+    }
+
+    async function pullFromCloud() {
+        const url = getCloudUrl();
+        if (!url) return false;
+        try {
+            const res = await fetch(url, { cache: 'no-store' });
+            if (!res.ok) return false;
+            const cloud = await res.json();
+            if (cloud && Array.isArray(cloud.data) && cloud.data.length === 7 && cloud.cols > 0) {
+                currentColumnsCount = cloud.cols;
+                startColumnOffset = cloud.offset !== undefined ? cloud.offset : 27;
+                gridData = cloud.data;
+                if (Array.isArray(cloud.manualPred) && cloud.manualPred.length === 7) {
+                    manualPredData = cloud.manualPred;
+                }
+                if (typeof cloud.runningText === 'string' && cloud.runningText) {
+                    document.getElementById('runningTextDisplay').textContent = cloud.runningText;
+                    document.getElementById('runningTextInput').value = cloud.runningText;
+                }
+                saveDataSilent();
+                renderTable();
+                calculateAutoAMByDayAndPasaran();
+                return true;
+            }
+        } catch (e) {
+            console.warn('Cloud pull gagal:', e);
+        }
+        return false;
+    }
+
+    async function pushToCloud() {
+        const url = getCloudUrl();
+        if (!url) return false;
+        if (CLOUD_CONFIG.adminPin) {
+            const entered = sessionStorage.getItem('88new_pin_ok') === '1'
+                ? CLOUD_CONFIG.adminPin
+                : prompt('Masukkan PIN Admin untuk menyimpan ke publik:');
+            if (entered !== CLOUD_CONFIG.adminPin) {
+                alert('PIN salah! Perubahan hanya tersimpan lokal di HP ini.');
+                return false;
+            }
+            sessionStorage.setItem('88new_pin_ok', '1');
+        }
+        const payload = {
+            cols: currentColumnsCount,
+            offset: startColumnOffset,
+            data: gridData,
+            manualPred: manualPredData,
+            runningText: localStorage.getItem('88new_running_text') || '',
+            updatedAt: new Date().toISOString()
+        };
+        try {
+            const res = await fetch(url, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            return res.ok;
+        } catch (e) {
+            console.warn('Cloud push gagal:', e);
+            return false;
+        }
+    }
+
+
+    // === AUTO-SYNC PUBLIK VIA NETLIFY FUNCTION (JIKA ADA) ===
+    const NETLIFY_API_ENDPOINT = '/.netlify/functions/paito';
+
+    async function pullFromNetlify() {
+        try {
+            const res = await fetch(NETLIFY_API_ENDPOINT, { cache: 'no-store' });
+            if (!res.ok) return false;
+            const cloud = await res.json();
+            if (cloud && Array.isArray(cloud.data) && cloud.data.length === 7 && cloud.cols > 0) {
+                currentColumnsCount = cloud.cols;
+                startColumnOffset = cloud.offset !== undefined ? cloud.offset : 27;
+                gridData = cloud.data;
+                if (Array.isArray(cloud.manualPred) && cloud.manualPred.length === 7) {
+                    manualPredData = cloud.manualPred;
+                }
+                if (typeof cloud.runningText === 'string' && cloud.runningText) {
+                    document.getElementById('runningTextDisplay').textContent = cloud.runningText;
+                    document.getElementById('runningTextInput').value = cloud.runningText;
+                }
+                saveDataSilent();
+                renderTable();
+                calculateAutoAMByDayAndPasaran();
+                return true;
+            }
+        } catch (e) {}
+        return false;
+    }
+
+    async function pushToNetlify() {
+        const payload = {
+            cols: currentColumnsCount,
+            offset: startColumnOffset,
+            data: gridData,
+            manualPred: manualPredData,
+            runningText: localStorage.getItem('88new_running_text') || '',
+            updatedAt: new Date().toISOString()
+        };
+        try {
+            const res = await fetch(NETLIFY_API_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            return res.ok;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function loadSavedData() {
+        const savedColors = localStorage.getItem('88new_tbl_colors') || BACKUP_META.tblColors;
+        if (savedColors) {
+            try {
+                const parsedC = JSON.parse(savedColors);
+                if (parsedC && parsedC.bg && parsedC.border) {
+                    document.documentElement.style.setProperty('--tbl-bg', parsedC.bg);
+                    document.documentElement.style.setProperty('--tbl-border', parsedC.border);
+                    document.getElementById('tblBgColorInput').value = parsedC.bg;
+                    document.getElementById('tblBorderColorInput').value = parsedC.border;
+                }
+            } catch (e) {}
+        }
+        const savedText = localStorage.getItem('88new_running_text') || BACKUP_META.runningText;
+        if (savedText) {
+            document.getElementById('runningTextDisplay').textContent = savedText;
+            document.getElementById('runningTextInput').value = savedText;
+        }
+        const savedPaito = localStorage.getItem('88new_paito_data');
+        let loadedOk = false;
+        if (savedPaito) {
+            try {
+                const parsedP = JSON.parse(savedPaito);
+                if (parsedP && Array.isArray(parsedP.data) && parsedP.data.length === 7 && parsedP.cols > 0) {
+                    currentColumnsCount = parsedP.cols;
+                    startColumnOffset = parsedP.offset !== undefined ? parsedP.offset : 27;
+                    gridData = parsedP.data;
+                    if (Array.isArray(parsedP.manualPred) && parsedP.manualPred.length === 7) {
+                        manualPredData = parsedP.manualPred;
+                    } else {
+                        manualPredData = INITIAL_MANUAL_PRED.map(row => row.map(cell => ({ ...cell })));
+                    }
+                    loadedOk = true;
+                }
+            } catch (e) {
+                loadedOk = false;
+            }
+        }
+        if (!loadedOk) {
+            initDefaultData();
+        }
+        renderTable();
+        calculateAutoAMByDayAndPasaran();
+        checkDailyAutomation();
+    }
+    
+    // FUNGSI MODAL POPUP PREDIKSI SAYA
+    function openPrediksiModal() {
+        document.getElementById('prediksiModal').classList.add('active');
+    }
+    function closePrediksiModal(e) {
+        if (!e || e.target.id === 'prediksiModal' || e.type === 'click') {
+            document.getElementById('prediksiModal').classList.remove('active');
+        }
+    }
+
+    function toggleAdminPanel(show) {
+        if (show === undefined) {
+            isAdminMode = !isAdminMode;
+        } else {
+            isAdminMode = show;
+        }
+        document.getElementById('adminPanel').classList.toggle('active', isAdminMode);
+    }
+    function openWetonModal() { document.getElementById('wetonModal').classList.add('active'); }
+    function closeWetonModal(e) {
+        if (!e || e.target.id === 'wetonModal' || e.type === 'click') {
+            document.getElementById('wetonModal').classList.remove('active');
+        }
+    }
+    function updateRunningText() {
+        const txt = document.getElementById('runningTextInput').value.trim();
+        if (txt) {
+            document.getElementById('runningTextDisplay').textContent = txt;
+            localStorage.setItem('88new_running_text', txt);
+            alert('Running text diperbarui!');
+        }
+    }
+    let spinAnimInterval = null, spinTimerInterval = null, floatingElements = [];
+    function openSpinModal() {
+        const modal = document.getElementById('spinModal');
+        const container = document.getElementById('spinContainer');
+        const resultBox = document.getElementById('resultBox');
+        const timerText = document.getElementById('spinTimerText');
+        const closeBtn = document.getElementById('spinCloseBtn');
+        container.innerHTML = ''; resultBox.innerHTML = '';
+        closeBtn.style.display = 'none'; modal.classList.add('active');
+        floatingElements = [];
+        const items = [];
+        for (let i = 1; i <= 6; i++) items.push({ num: i, color: 'black' });
+        for (let i = 1; i <= 6; i++) items.push({ num: i, color: 'red' });
+        const w = window.innerWidth - 60, h = window.innerHeight - 60;
+        items.forEach((item) =>{
+            const el = document.createElement('div');
+            el.className = `floating-num ${item.color}`;
+            el.textContent = item.num;
+            let x = Math.random() * w + 10, y = Math.random() * h + 10;
+            let vx = (Math.random() - 0.5) * 20, vy = (Math.random() - 0.5) * 20;
+            el.style.left = `${x}px`; el.style.top = `${y}px`;
+            container.appendChild(el);
+            floatingElements.push({ el, x, y, vx, vy });
+        });
+        spinAnimInterval = setInterval(() =>{
+            const curW = window.innerWidth - 60, curH = window.innerHeight - 60;
+            floatingElements.forEach(obj =>{
+                obj.x += obj.vx; obj.y += obj.vy;
+                if (obj.x <= 0 || obj.x >= curW) obj.vx *= -1;
+                if (obj.y <= 0 || obj.y >= curH) obj.vy *= -1;
+                obj.el.style.left = `${obj.x}px`; obj.el.style.top = `${obj.y}px`;
+            });
+        }, 30);
+        let timeLeft = 5;
+        timerText.textContent = `Memutar angka... (${timeLeft}s)`;
+        spinTimerInterval = setInterval(() =>{
+            timeLeft--;
+            if (timeLeft >0) {
+                timerText.textContent = `Memutar angka... (${timeLeft}s)`;
+            } else {
+                clearInterval(spinTimerInterval);
+                clearInterval(spinAnimInterval);
+                timerText.textContent = "✨ 3 Angka Keluar Acak: ✨";
+                revealSpinResults();
+            }
+        }, 1000);
+    }
+    function revealSpinResults() {
+        const resultBox = document.getElementById('resultBox');
+        const closeBtn = document.getElementById('spinCloseBtn');
+        resultBox.innerHTML = '';
+        const results = [];
+        for (let i = 0; i <3; i++) {
+            results.push({
+                num: Math.floor(Math.random() * 6) + 1,
+                color: Math.random() <0.5 ? 'black' : 'red'
+            });
+        }
+        results.forEach((res, i) =>{
+            setTimeout(() =>{
+                const ball = document.createElement('div');
+                ball.className = `result-ball ${res.color}`;
+                ball.textContent = res.num;
+                resultBox.appendChild(ball);
+            }, i * 300);
+        });
+        setTimeout(() =>{ closeBtn.style.display = 'inline-block'; }, 1000);
+    }
+    function closeSpinModal() {
+        clearInterval(spinAnimInterval);
+        clearInterval(spinTimerInterval);
+        document.getElementById('spinModal').classList.remove('active');
+    }
+    
+    // Secret 5x click on brand title to toggle Admin Panel
+    (function() {
+        const trigger = document.getElementById('secretAdminTrigger');
+        if (!trigger) return;
+        let clickCount = 0;
+        let clickTimer = null;
+        trigger.addEventListener('click', function() {
+            clickCount++;
+            clearTimeout(clickTimer);
+            if (clickCount >= 5) {
+                clickCount = 0;
+                toggleAdminPanel();
+            } else {
+                clickTimer = setTimeout(() => { clickCount = 0; }, 1800);
+            }
+        });
+    })();
+
+    window.onload = async function() {
+        loadSavedData();
+        const synced = await pullFromNetlify();
+        if (synced) {
+            setInterval(pullFromNetlify, 15000);
+            return;
+        }
+        if (CLOUD_CONFIG.enabled && CLOUD_CONFIG.databaseURL) {
+            await pullFromCloud();
+            setInterval(pullFromCloud, 20000);
+        }
+    };
+</script>
+</body>
+</html>
